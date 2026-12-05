@@ -1,7 +1,11 @@
 # PLAYNEX - EVERY GAME. ONE DESTINATION.
-A PS5-inspired game launcher for Windows. It finds the games you already have installed from every major store, puts them in one clean console-style interface, tracks your playtime, shows ratings and reviews, and can turn your PC into a screensaver showcase.
-> Built with Electron. No account, no cloud, no tracking: everything stays on your PC.
+PLAYNEX is a personal game launcher for Windows. It finds the games you already have on your PC, puts them in one library with artwork, tracks your playtime and lets you launch everything from one place, with a mouse, a keyboard or a controller.
 
+This repository holds the Rust / Tauri version: a single small program (about 10 MB) that starts fast and stays light on memory and processor use.
+
+> Note: PLAYNEX is now fully built on Rust. Starting with the new releases, PLAYNEX has switched from the Electron version to Rust / Tauri. This repository holds the Rust / Tauri version: a single small program (about 10 MB) that starts fast and stays light on memory and processor use. The older Electron files and releases in this repository belong to the previous version (1.x) and are kept for reference only. For the current version, use the latest release.
+
+![Home](https://github.com/lazysumit/Playnex/blob/b4c1252a06c35328f4e2fb1c563a3d573de32eff/NEON%20Theme.png)
 ![Home](https://github.com/lazysumit/Playnex/blob/0694d20ea3bf188d7a427d3dd3a291a319879bb6/Screenshot%202026-11-09%20234715.png)
 
 Screenshots use demo data and placeholder artwork. Ratings shown in previews are sample numbers, not real scores.
@@ -101,6 +105,18 @@ Settings, Integrations: on/off, Pause, interval, choose which types change, Chan
 
 ![Music](https://github.com/lazysumit/Playnex/blob/bad3f061798d1e78adaa8df09e35b85923a00713/Music%20Live.png)
 
+## Auto Update / Check for updates
+* PLAYNEX looks for a newer release shortly after it starts and then every few hours. When one is found it shows the version and the short release notes with Download, Later and Skip this version. After the download it asks once more before it closes and opens the installer. It never installs on its own. You can turn the check off, or run it by hand, in Settings > Data > Updates.
+* Only files published in this repository's releases are accepted, and the download is checked against its checksum.
+
+![Update](https://github.com/lazysumit/Playnex/blob/b4c1252a06c35328f4e2fb1c563a3d573de32eff/Check%20Updates.png)
+
+## Build from source
+* Install Rust from https://rustup.rs (default options).
+* Unzip the source from the release and double-click `build-windows.bat`.
+* The finished app is in the `release` folder. The script can also build the installer and delete the large build folder afterwards.
+If the Rust compiler crashes with `0xc0000005`, run `rustup update stable`, move the folder to a short path such as `C:\playnex-tauri` and pause your antivirus while building.
+
 ## Download
 Grab the installer from the Releases page: `Game-Launcher-Setup-<version>.exe`. Windows 10 or 11, 64-bit.
 
@@ -128,6 +144,11 @@ npm run dist       # build the installer into dist/
 * No telemetry, no account, no analytics. The app only contacts the sites needed for artwork, ratings and wallpapers, and only when you use those features.
 * The installer is built so it carries no details of the computer it was built on. `tools/privacy-check.js` scans the project before the build and the finished installer after it, looking for the builder's user name, computer name, home folder, user-profile paths, e-mail addresses, private IPs and MAC addresses. If anything is found the build stops and the installer is deleted. Run it any time with `npm run check:privacy`.
 * Downloaded wallpapers live in the system temp folder and are deleted when the launcher closes, unless you turn on Keep downloaded pictures (then they sit in the app's data folder until you delete them).
+
+## Your data and privacy
+* Your library, settings and playtime stay on your PC in PLAYNEX's own data folder. Nothing is uploaded.
+* PLAYNEX contacts the internet only for the features you use: artwork and ratings lookups, store prices, web wallpapers, the update check and, if you turn it on, the phone remote on your own network.
+* Optional API keys (for example for artwork) are stored only on your PC.
 
 ## Project layout
 ```
