@@ -110,6 +110,7 @@ Settings, Integrations: on/off, Pause, interval, choose which types change, Chan
 * Only files published in this repository's releases are accepted, and the download is checked against its checksum.
 
 ![Update](https://github.com/lazysumit/Playnex/blob/b4c1252a06c35328f4e2fb1c563a3d573de32eff/Check%20Updates.png)
+![Update](https://github.com/lazysumit/Playnex/blob/a992d3cbcd87f604c819fd1950bcff5531d6431f/New%20Update.png)
 
 ## Build from source
 * Install Rust from https://rustup.rs (default options).
