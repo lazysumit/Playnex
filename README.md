@@ -8,7 +8,7 @@ This repository holds the Rust / Tauri version: a single small program (about 10
 ![Home](https://github.com/lazysumit/Playnex/blob/b4c1252a06c35328f4e2fb1c563a3d573de32eff/NEON%20Theme.png)
 ![Home](https://github.com/lazysumit/Playnex/blob/0694d20ea3bf188d7a427d3dd3a291a319879bb6/Screenshot%202026-11-09%20234715.png)
 
-Screenshots use demo data and placeholder artwork. Ratings shown in previews are sample numbers, not real scores.
+Screenshots use demo data and placeholder artwork. Ratings shown in previews are sample numbers.
 
 # **Features**
 ## **Library**
